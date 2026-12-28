@@ -1,0 +1,37 @@
+name: Deploy Color Sprout
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: color-sprout-pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate static app
+        run: |
+          node --check app.js
+          node --check art.js
+          node --check more-art.js
+          node --check backup.js
+          node --check sw.js
+          mkdir -p _site
+          cp index.html style.css art.js more-art.js app.js backup.js sw.js manifest.webmanifest icon.png _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

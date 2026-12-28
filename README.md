@@ -1,1 +1,17 @@
-# color-sprout
+# Color Sprout
+
+A local-first coloring book for kids with 205 canvases. No login, tracking, or backend is required. Draw with Apple Pencil or touch; artwork is stored on your device.
+
+## Hosting
+
+The app is ready for GitHub Pages. In Settings → Pages choose GitHub Actions as the source. The Deploy Color Sprout workflow publishes the static app automatically on pushes to main. It can also be run manually.
+
+## Offline installation
+
+Open the published site in Safari, tap Share, then Add to Home Screen. After the first successful load the service worker caches the entire app. The app checks for updates and activates them when safe; artwork is kept separately from the offline app cache.
+
+## Moving existing artwork
+
+In the previous app, open My art → Artwork backup → Export all artwork and save the JSON file to Files. At the new hostname, use My art → Artwork backup → Import a backup. Existing drawings remain intact; duplicates are skipped. No artwork is uploaded to GitHub.
+
+When shipping a release, bump the service worker cache version so the client retrieves the new app files.
