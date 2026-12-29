@@ -9,3 +9,11 @@
 .gallery-heading-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.gallery-heading-actions .soft{font-size:13px;padding:9px 12px;white-space:nowrap}#backupStatus{font-size:14px;font-weight:700;color:#7258d8;margin-bottom:0}#backupDialog p{overflow-wrap:anywhere}
 
 #markerLayer{pointer-events:none;opacity:.58}.marker-icon{display:block;width:12px;height:24px;position:relative;background:linear-gradient(to bottom,#7258d8 0 26%,#b3a3f4 26% 74%,#7258d8 74% 100%);border:1.5px solid #5540ae;border-radius:3px 3px 2px 2px;transform:rotate(26deg);margin:1px 0 2px}.marker-icon:after{content:"";position:absolute;bottom:-5px;left:2px;width:5px;height:5px;background:#5540ae;clip-path:polygon(0 0,100% 0,100% 65%,0 100%)}@media(max-width:600px){.marker-icon{width:10px;height:18px}.marker-icon:after{bottom:-4px;height:4px;width:4px;left:1px}}
+
+/* 2.0: distinct new drawing media and a lightweight large-library browser. */
+.pencil-icon{display:block;position:relative;width:8px;height:24px;border:1px solid #a76830;border-radius:2px;background:linear-gradient(90deg,#e3a44e 0 30%,#ffcf76 30% 68%,#d58a37 68%);transform:rotate(29deg);margin:0 0 3px}
+.pencil-icon:after{content:"";position:absolute;top:23px;left:0;width:6px;height:7px;background:linear-gradient(#f1c798 0 65%,#7258d8 65%);clip-path:polygon(0 0,100% 0,50% 100%)}
+.tool .watercolor-icon{color:#399fb4;font-size:27px;font-weight:900;filter:drop-shadow(2px 1px #c6e8ec)}
+.book-search{margin:0 0 14px}.book-search input{width:100%;max-width:450px;background:white;border:1px solid #e2dcef;border-radius:14px;padding:12px 15px;color:var(--ink);font:inherit;font-size:16px;outline-color:#7258d8}.more-pages{display:block;margin:20px auto 5px;padding:14px 32px}.more-pages[hidden],.book-search[hidden]{display:none}
+@media(min-width:601px){.tools{justify-content:flex-start}.tool{min-height:40px}.tool .watercolor-icon{font-size:23px}}
+@media(max-width:600px){.tool[data-tool=watercolor]{min-width:58px;flex-basis:58px}.tool .watercolor-icon{font-size:23px}.pencil-icon{height:19px}.pencil-icon:after{top:18px}}

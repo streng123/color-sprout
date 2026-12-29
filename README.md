@@ -1,6 +1,6 @@
 # Color Sprout
 
-A local-first coloring book for kids with 1,000 canvases. No login, tracking, or backend is required. Draw with Apple Pencil or touch; artwork is stored on your device.
+A local-first coloring book for kids with 2,000 canvases. No login, tracking, or backend is required. Draw with Apple Pencil or touch; artwork is stored on your device.
 
 ## Hosting
 
