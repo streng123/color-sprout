@@ -27,3 +27,11 @@
 .form-label{display:block;font-weight:800;color:#605378;font-size:13px;margin:13px 0 5px}#organizeDialog input{width:100%;padding:12px;border:1px solid #ddd6ed;border-radius:12px;font:inherit;font-size:16px}#organizeDialog p{font-size:13px}.gallery-actions{flex-wrap:wrap;justify-content:flex-start}.gallery-actions button.delete{margin-left:auto}
 .slideshow{width:min(760px,92vw);max-width:92vw;max-height:90dvh;padding:14px}.slide-top,.slide-controls{display:flex;align-items:center;gap:10px;justify-content:space-between}.slide-top strong{overflow-wrap:anywhere}.slideshow img{display:block;width:100%;max-height:68dvh;object-fit:contain;background:#f5f1fc;border-radius:15px;margin:12px 0}.slide-controls button,.slide-top button{margin:0}.slide-controls span{font-size:13px;color:#766891;font-weight:750}.slide-controls #slidePrev,.slide-controls #slideNext{font-size:25px;padding:4px 16px}
 @media(max-width:600px){.book-search select,.decor-options select,.stamp-select{padding:8px 7px;font-size:12px}.book-search input{min-width:140px}.zoom-controls{right:6px;bottom:6px;padding:3px}.zoom-controls button{min-width:30px;min-height:30px;padding:4px;font-size:16px}.zoom-controls #zoomReset{min-width:43px;font-size:11px}.palette:has(#stampShape:not([hidden])){flex-wrap:wrap}.palette:has(#stampShape:not([hidden])) .color-options{min-width:70%}.decor-options{flex-wrap:wrap}.decor-options select{min-width:70px}.slideshow img{max-height:58dvh}.settings #paperOpen{min-width:44px}}
+
+/* Paper is real opaque artwork, not a transparent system-colored surface. */
+:root{color-scheme:only light}
+#board{color-scheme:only light;forced-color-adjust:none;background-color:#ffffff;isolation:isolate}
+#paperLayer{pointer-events:none;z-index:0}
+#paint{z-index:1}
+#markerLayer{z-index:2}
+#outline{z-index:3}

@@ -146,7 +146,14 @@ function move(e){if(e.pointerId===panPointer){movePan(e);return}if(e.pointerType
 function finish(e){if(e&&e.pointerId===panPointer){endPan();return}if(pointer===null||(e&&e.pointerId!==pointer))return;try{paint.releasePointerCapture(pointer)}catch(_){}pointer=null;last=null;commitMarker();endClip();lastPen=e?.pointerType==='pen'?Date.now():lastPen;changed()}
 paint.addEventListener('pointerdown',down);paint.addEventListener('pointermove',move);paint.addEventListener('pointerup',finish);paint.addEventListener('pointercancel',finish);paint.addEventListener('lostpointercapture',finish);paint.addEventListener('contextmenu',e=>e.preventDefault());
 // Page color is independent from the paint layer; undo, export and backup retain it.
-function applyPaper(value){paperColor=normalizePaper(value);$('board').style.background=paperColor}
+function applyPaper(value){
+ paperColor=normalizePaper(value);
+ $('board').style.backgroundColor=paperColor;
+ // Opaque pixels are independent of the browser's page color scheme.
+ const paperCtx=$('paperLayer').getContext('2d',{alpha:false});
+ paperCtx.fillStyle=paperColor;
+ paperCtx.fillRect(0,0,W,W);
+}
 function renderPaperSwatches(){
  const names=['White','Cream','Pink','Lavender','Periwinkle','Sky','Mint','Butter','Peach','Sage','Parchment','Pearl'];
  $('paperSwatches').replaceChildren(...paperColors.map((value,i)=>{const b=document.createElement('button');b.className='paper-swatch'+(value===draftPaper?' selected':'');b.style.setProperty('--paper',value);b.setAttribute('aria-label',names[i]+' paper');b.setAttribute('aria-pressed',String(value===draftPaper));b.onclick=()=>{draftPaper=value;$('paperCustom').value=value;renderPaperSwatches()};return b}));
