@@ -8,8 +8,8 @@ function prepareBackupImport(payload){
  if(!payload||payload.format!=='color-sprout-backup'||payload.version!==1||!Array.isArray(payload.artworks)||payload.artworks.length>5000)throw Error('This is not a Color Sprout backup.');
  const incoming=[],used=new Set(artworks.keys());let skipped=0,invalid=0;
  for(const a of payload.artworks){if(!validBackupItem(a)){invalid++;continue}const p=pages.find(p=>p.id===(a.pageId||a.id)),old=artworks.get(a.id);
- if(old&&old.paint===a.paint&&old.pageId===p.id || old&&old.paint===a.paint&&(old.pageId||old.id)===p.id){skipped++;continue}
- let id=a.id;if(used.has(id))do{id=newId(p)}while(used.has(id));used.add(id);incoming.push({id,pageId:p.id,paint:a.paint,preview:a.preview,updated:Number.isFinite(a.updated)?a.updated:Date.now()});
+ if(old&&old.paint===a.paint&&(old.pageId||old.id)===p.id&&normalizePaper(old.paperColor)===normalizePaper(a.paperColor)&&cleanMeta(old.title,80)===cleanMeta(a.title,80)&&cleanMeta(old.album,50)===cleanMeta(a.album,50)){skipped++;continue}
+ let id=a.id;if(used.has(id))do{id=newId(p)}while(used.has(id));used.add(id);incoming.push({id,pageId:p.id,paint:a.paint,preview:a.preview,paperColor:normalizePaper(a.paperColor),title:cleanMeta(a.title,80),album:cleanMeta(a.album,50),updated:Number.isFinite(a.updated)?a.updated:Date.now()});
  }
  const favs=Array.isArray(payload.favorites)?payload.favorites.filter(id=>pages.some(p=>p.id===id)):[];
  return {incoming,favs,skipped,invalid};
