@@ -28,6 +28,7 @@ function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show')
 function thumb(p){if(!thumbs.has(p.id)){let c=document.createElement('canvas');c.width=c.height=300;drawArt(c,p.id);if(thumbs.size>=240)thumbs.delete(thumbs.keys().next().value);thumbs.set(p.id,c.toDataURL())}return thumbs.get(p.id)}
 let thumbObserver=null;function queueThumb(img,p){if(p.personal){img.src=p.outline;return}if(p.illustrated){img.src=p.asset;return}if(thumbs.has(p.id)){img.src=thumbs.get(p.id);return}if(!('IntersectionObserver'in window)){img.src=thumb(p);return}if(!thumbObserver)thumbObserver=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;let img=e.target;thumbObserver.unobserve(img);const p=pageIndex.get(img.dataset.thumb);if(p)img.src=thumb(p)}},{rootMargin:'350px'});img.dataset.thumb=p.id;thumbObserver.observe(img)}
 function renderLibrary(){
+ if(category==='My pictures'&&!personalPages.size)category='All';
  if(thumbObserver)thumbObserver.disconnect();
  const byPage=new Map(),saved=[...artworks.values()].filter(a=>pageOf(a)).sort((a,b)=>b.updated-a.updated);
  for(const a of saved){const id=pageOf(a).id;if(!byPage.has(id))byPage.set(id,[]);byPage.get(id).push(a)}
@@ -48,13 +49,13 @@ function renderLibrary(){
  }
  $('searchBar').hidden=artOnly;$('galleryControls').hidden=!artOnly;$('morePages').hidden=true;$('slideshowOpen').disabled=!filteredArt.length;
  $('heading').textContent=artOnly?'My art gallery':'Choose your picture';$('count').textContent=available.length+(available.length===1?' picture':' pictures');$('heroCanvas').parentElement.parentElement.parentElement.hidden=artOnly;$('filters').hidden=artOnly;$('backupOpen').hidden=!artOnly;
- $('filters').innerHTML='';for(const cat of ['All','My pictures','New','Favorites','Recent','Animals','Magic','Space','Nature','Things','Treats','Free draw']){
+ $('filters').innerHTML='';for(const cat of ['All',...(personalPages.size?['My pictures']:[]),'New','Favorites','Recent','Animals','Magic','Space','Nature','Things','Treats','Free draw']){
   const b=document.createElement('button');b.className='filter'+(cat===category?' active':'');b.textContent=({All:'✦','My pictures':'📷',New:'✧',Favorites:'♡',Recent:'↻',Animals:'🐾',Magic:'✧',Space:'✶',Nature:'✿',Things:'▣',Treats:'🍦','Free draw':'✎'})[cat]+' '+(cat==='New'?'New art':cat);b.onclick=()=>{category=cat;visibleLimit=96;renderLibrary()};$('filters').append(b)
  }
  $('grid').innerHTML='';
  if(!available.length){
-  let message=artOnly?(saved.length?'No artwork matches these filters.':'Color a picture and it will appear here automatically.'):category==='My pictures'?'Use My own picture to make a coloring page from a photo.':category==='Recent'?'Your recently colored pictures will appear here.':category==='Favorites'?'Tap the heart on a coloring picture to save it here.':'Try another search or difficulty.';
-  let card=document.createElement('div');card.className='favorite-empty';let h=document.createElement('h2');h.textContent=artOnly?'No artwork to show':'No pictures to show';let desc=document.createElement('p');desc.textContent=message;let button=document.createElement('button');button.className='primary';button.textContent=!artOnly&&category==='My pictures'?'Make a coloring page':artOnly&&saved.length?'Clear filters':'See all pictures';button.onclick=()=>{if(!artOnly&&category==='My pictures'){ $('photoOpen').click();return }visibleLimit=96;if(artOnly&&saved.length){albumFilter='';galleryQuery='';$('gallerySearch').value='';renderLibrary()}else{category='All';difficulty='All';$('difficulty').value='All';bookQuery='';$('bookSearch').value='';showLibrary(false)}};card.append(h,desc,button);$('grid').append(card);return;
+  let message=artOnly?(saved.length?'No artwork matches these filters.':'Color a picture and it will appear here automatically.'):category==='My pictures'?'No saved personal pictures match these filters.':category==='Recent'?'Your recently colored pictures will appear here.':category==='Favorites'?'Tap the heart on a coloring picture to save it here.':'Try another search or difficulty.';
+  let card=document.createElement('div');card.className='favorite-empty';let h=document.createElement('h2');h.textContent=artOnly?'No artwork to show':'No pictures to show';let desc=document.createElement('p');desc.textContent=message;let button=document.createElement('button');button.className='primary';button.textContent=artOnly&&saved.length?'Clear filters':'See all pictures';button.onclick=()=>{visibleLimit=96;if(artOnly&&saved.length){albumFilter='';galleryQuery='';$('gallerySearch').value='';renderLibrary()}else{category='All';difficulty='All';$('difficulty').value='All';bookQuery='';$('bookSearch').value='';showLibrary(false)}};card.append(h,desc,button);$('grid').append(card);return;
  }
  $('morePages').hidden=available.length<=visibleLimit;
  for(const {p,a} of available.slice(0,visibleLimit)){

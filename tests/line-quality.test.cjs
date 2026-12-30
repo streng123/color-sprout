@@ -13,3 +13,16 @@ assert.equal(vm.runInContext('new Set(pages.map(p=>p.id)).size',runtime),2000);
 assert.equal(vm.runInContext("closeFilledContours('M0 0 L20 0 L20 20')",runtime),'M0 0 L20 0 L20 20Z');
 assert.equal(vm.runInContext("refinedArtMode=false;closeFilledContours('M0 0 L20 0 L20 20')",runtime),'M0 0 L20 0 L20 20');
 console.log('Line-quality tests passed: 2,000 stable IDs, contour closure, legacy mode, and selective gap sealing.');
+
+// Retiring the photo converter must not orphan personal pages saved by older versions.
+const personal=vm.createContext({drawArt(){},pages:[],pageIndex:new Map(),localStorage:{length:1,key(){return 'sprout-personal-test'},getItem(){return JSON.stringify({id:'personal-saved-test-123',name:'Existing picture',outline:'data:image/png;base64,AAAA',level:'Medium',created:123})}}});
+vm.runInContext(fs.readFileSync('personal-pages.js','utf8'),personal);
+(async()=>{
+ await vm.runInContext('loadPersonalPages(null)',personal);
+ assert.equal(vm.runInContext('personalPages.size',personal),1);
+ assert.equal(vm.runInContext("pageIndex.get('personal-saved-test-123').name",personal),'Existing picture');
+ assert.equal(vm.runInContext("pageIndex.get('personal-saved-test-123').personal",personal),true);
+ assert.ok(!fs.readFileSync('index.html','utf8').includes('id="photoOpen"'));
+ assert.ok(!fs.readFileSync('index.html','utf8').includes('id="photoDialog"'));
+ console.log('Personal page compatibility and retired photo converter tests passed.');
+})().catch(e=>{console.error(e);process.exitCode=1});
