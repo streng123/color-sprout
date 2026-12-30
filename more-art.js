@@ -31,7 +31,7 @@ for(const m of sproutMap.values())pages.push({id:'collection-'+m.key,name:m.name
 for(const [key,name,a,b,scene] of sproutScenes){let cat=sproutMap.get(a).cat;pages.push({id:'scene-'+key,name,cat,bg:sproutColors[cat],level:'Medium'})}
 const sproutSceneMap=new Map(sproutScenes.map(s=>['scene-'+s[0],s]));
 function sproutArtist(ctx){
- const P=(d,fill=true)=>{const p=new Path2D(d);if(fill){ctx.fillStyle='#fff';ctx.fill(p)}ctx.stroke(p)};
+ const P=(d,fill=true)=>{const p=new Path2D(fill?closeFilledContours(d):d);if(fill){ctx.fillStyle='#fff';ctx.fill(p)}ctx.stroke(p)};
  const L=d=>P(d,false);
  const E=(x,y,rx,ry,r=0,fill=true)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,r,0,Math.PI*2);if(fill){ctx.fillStyle='#fff';ctx.fill()}ctx.stroke()};
  const C=(x,y,r)=>E(x,y,r,r);
@@ -172,7 +172,7 @@ function sproutBackdrop(ctx,type,solo=false){
  if(type==='ocean'){L('M33 526 Q160 507 300 530 Q440 553 567 526');for(let [x,y,r] of [[54,117,15],[103,62,23],[531,91,18],[554,201,12],[484,147,11]])C(x,y,r);for(let x of [54,546]){P('M'+(x-8)+' 526 Q'+(x+24)+' 485 '+(x-6)+' 449 Q'+(x-23)+' 418 '+(x+3)+' 398 Q'+(x+3)+' 434 '+(x+18)+' 449 Q'+(x+38)+' 490 '+(x+4)+' 526Z')}S(106,551,17);S(489,553,19)}
  else if(type==='space'){S(68,100,22);S(475,80,24);S(535,160,17);S(107,523,17);S(517,523,21);C(300,80,38);L('M272 67 Q299 51 327 65 M281 101 Q302 111 321 97');C(50,320,10);C(554,330,10)}
  else if(type==='magic'){S(83,79,27);S(511,88,24);S(54,325,18);S(551,311,18);S(116,524,20);S(484,521,20);H(300,65,28);H(300,545,21)}
- else if(type==='party'){for(let x=40;x<=560;x+=65){P('M'+x+' 59 l45 4 l-23 42Z')}L('M27 52 Q300 72 573 52');for(let x of [66,532]){S(x,490,24);C(x,147,10)}L('M36 519 Q300 498 564 519')}
+ else if(type==='party'){if(refinedArtMode){L('M32 55 Q300 83 568 55');for(let i=0;i<8;i++){let x=43+i*65,y=56+14*(1-Math.pow((x+21-300)/268,2));P('M'+x+' '+y+' l42 0 l-21 43Z')}}else{for(let x=40;x<=560;x+=65){P('M'+x+' 59 l45 4 l-23 42Z')}L('M27 52 Q300 72 573 52');}for(let x of [66,532]){S(x,490,24);C(x,147,10)}L('M36 519 Q300 498 564 519')}
  else if(type==='sky'){cloud(96,112,.83);cloud(495,102,.88);cloud(306,500,.8);sun(300,70,24);cloud(75,430,.55);cloud(522,428,.55)}
  else if(type==='town'){L('M28 505 H572 M28 556 H572');for(let x=45;x<550;x+=87)L('M'+x+' 531 H'+(x+51));R(37,87,70,88,5);R(47,103,14,16,2);R(75,103,14,16,2);R(47,132,14,16,2);R(75,132,14,16,2);R(491,112,72,75,5);P('M478 112 L527 73 L576 112Z');R(517,143,19,44,3);cloud(297,80,.7)}
  else if(type==='desert'){sun(473,93,35);cloud(128,93,.54);L('M31 518 Q150 476 300 520 T569 516');P('M45 260 L91 161 L137 260Z');P('M457 242 L513 130 L567 242Z');for(let x of [94,317,505]){L('M'+(x-15)+' 550 h30 M'+(x+9)+' 566 h21')}}
@@ -186,7 +186,7 @@ drawArt=function(canvas,id,hero=false){
  let m=id.startsWith('collection-')?sproutMap.get(id.slice(11)):null, scene=sproutSceneMap.get(id);
  if(!m&&!scene)return sproutBaseDraw(canvas,id,hero);
  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.scale(canvas.width/600,canvas.height/600);ctx.lineWidth=5.4;ctx.strokeStyle='#29263b';ctx.lineCap='round';ctx.lineJoin='round';
- if(scene){let [,name,a,b,type]=scene;sproutBackdrop(ctx,type);let tied=a===b;let firstScale=tied?.79:.68,secondScale=tied?.53:.68;drawSproutMotif(ctx,a,173,324,firstScale);drawSproutMotif(ctx,b,429,tied?373:324,secondScale,true)}
+ if(scene){let [,name,a,b,type]=scene;sproutBackdrop(ctx,type);let tied=a===b;let firstScale=tied?.79:.68,secondScale=tied?.53:.68;drawSproutMotif(ctx,a,refinedArtMode?153:173,324,refinedArtMode?(tied?.73:.62):firstScale);drawSproutMotif(ctx,b,refinedArtMode?447:429,tied?373:324,refinedArtMode?(tied?.51:.62):secondScale,true)}
  else{let type=m.cat==='Space'?'space':m.cat==='Magic'?'magic':m.cat==='Treats'?'party':['seal','swimmer','reef','ray','octopus','crab','seahorse','starfish'].includes(m.type)||m.key==='submarine'?'ocean':m.type==='flamingo'?'pond':m.type==='tall'&&m.key==='camel'||m.key==='cactus'?'desert':m.type==='vehicle'||m.type==='car'||m.type==='bike'||m.type==='excavator'?'town':m.type==='plane'?'sky':m.type==='treeanimal'||m.type==='hedgehog'?'woods':'garden';
  // Standalone pages keep the central subject large, with a few closed decorations.
  const {S,C,cloud,grass,sun,flower,L}=sproutArtist(ctx);

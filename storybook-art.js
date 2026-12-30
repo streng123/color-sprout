@@ -206,7 +206,7 @@ function storybookSubject(ctx,key,x,y,s=1,flip=false){
   if(d&&v===2){P('M67 132 L34 86 L94 121Z');P('M129 115 L142 58 L155 131Z')}for(let xx of [179,232,278])if(!(m.type==='reptile'&&(v===1||v===4)))badge(xx,253,13);break;}
  case 'flower':{
   for(let i=0;i<3;i++){let xx=[105,200,295][i],yy=[140,83,142][i];L('M200 343 Q'+xx+' 230 '+xx+' '+yy);leaf((xx+200)/2-23,238+i*11,35,-.75);leaf((xx+200)/2+22,278-i*10,28,.75);
-   if(v===0){for(let j=0;j<5;j++){let a=j*6.283/5;petal(xx+Math.cos(a)*31,yy+Math.sin(a)*31,23)}petal(xx,yy,24)}
+   if(v===0){if(refinedArtMode){for(let j=0;j<5;j++){let a=j*6.283/5;petal(xx+Math.cos(a)*36,yy+Math.sin(a)*36,16)}petal(xx,yy,16)}else{for(let j=0;j<5;j++){let a=j*6.283/5;petal(xx+Math.cos(a)*31,yy+Math.sin(a)*31,23)}petal(xx,yy,24)}}
    else if(v===1){for(let r of [57,40,24]){for(let j=0;j<7;j++){let a=j*6.283/7;E(xx+Math.cos(a)*r*.6,yy+Math.sin(a)*r*.6,r*.52,r*.35,a)} }C(xx,yy,13)}
    else if(v===2){for(let a of [-1,0,1])E(xx+a*29,yy,24,57,a*.7);P('M'+(xx-47)+' '+(yy+8)+' Q'+xx+' '+(yy+70)+' '+(xx+47)+' '+(yy+8)+' Q'+xx+' '+(yy-18)+' '+(xx-47)+' '+(yy+8)+'Z')}
    else if(v===3){for(let j=0;j<5;j++){E(xx-12,yy+j*21-49,13,18,-.4);E(xx+12,yy+j*21-49,13,18,.4)}}
@@ -232,7 +232,7 @@ function storybookSubject(ctx,key,x,y,s=1,flip=false){
   else{E(200,214,142,112);E(200,189,128,94);L('M200 189 C155 133 276 109 291 185 C302 258 123 285 98 186 C76 78 319 53 333 193');for(let xx of [110,155,247,292])L('M'+xx+' 245 l18 29')}
   break;}
  case 'fruit':{
-  if(v===0){for(let xx of [125,275]){E(xx,217,76,101);L('M'+xx+' 124 Q'+(xx+24)+' 215 '+xx+' 309');leaf(xx+19,107,37,.9)}}
+  if(v===0){for(let xx of [125,275]){E(xx,217,refinedArtMode?68:76,101);L('M'+xx+' '+(refinedArtMode?116:124)+' Q'+(xx+24)+' 215 '+xx+' '+(refinedArtMode?318:309));leaf(xx+19,107,37,.9)}}
   if(v===1){for(let i=0;i<5;i++)leaf(200+(i-2)*26,89-Math.abs(i-2)*9,63,(i-2)*.41);E(200,243,105,128);for(let yy of [153,198,243,288,333])for(let xx of [146,200,254])if(yy>175&&yy<315||xx===200)diamond(xx,yy,23)}
   if(v===2){L('M205 88 Q200 55 252 43');leaf(247,84,39,.8);for(let row=0;row<5;row++){let n=5-row;for(let j=0;j<n;j++)C(200+(j-(n-1)/2)*49,125+row*49,29)}}
   if(v===3){for(let [xx,yy] of [[128,166],[272,249]]){E(xx,yy,76,103,-.3);E(xx,yy,62,87,-.3);E(xx,yy,21,32,-.3);for(let i=0;i<11;i++){let a=i*6.283/11;E(xx+Math.cos(a)*40,yy+Math.sin(a)*56,5,9,a)}}}
@@ -298,7 +298,7 @@ function storybookSubject(ctx,key,x,y,s=1,flip=false){
   R(124,56,152,113,v===1?52:20);R(141,81,118,67,16);eyes(200,106,57,12);smile(200,131,28);R(195,35,10,21,2);C(200,28,12);
   if(v===0){R(151,198,98,59,7);for(let xx of [174,200,226])C(xx,224,9)}else if(v===1)H(200,234,40);else if(v===2)S(200,230,30);else if(v===3){R(156,197,88,66,7);L('M168 224 H232 M168 242 H232')}else diamond(200,231,46);break;}
  case 'planet':{
-  if(v===0){C(200,200,125);E(200,200,182,42,-.3,false);E(200,200,162,26,-.3,false);L('M115 124 Q171 163 261 103 M108 280 Q200 307 291 255')}
+  if(v===0){if(refinedArtMode){E(200,200,182,42,-.3);E(200,200,162,26,-.3);C(200,200,125);L('M115 124 Q171 163 261 103 M108 280 Q200 307 291 255');ctx.save();ctx.translate(200,200);ctx.rotate(-.3);P('M182 0 A182 42 0 0 1 -182 0 L-162 0 A162 26 0 0 0 162 0Z');ctx.restore()}else{C(200,200,125);E(200,200,182,42,-.3,false);E(200,200,162,26,-.3,false);L('M115 124 Q171 163 261 103 M108 280 Q200 307 291 255')}}
   else if(v===1){C(200,200,140);for(let [xx,yy,r] of [[135,122,35],[256,119,23],[226,218,45],[119,269,26],[288,282,19]]){C(xx,yy,r);E(xx,yy,r*.6,r*.4,-.2,false)}}
   else if(v===2){C(200,200,139);P('M108 110 Q142 89 176 109 L204 146 L174 173 L146 165 L130 218 L85 204 Q64 146 108 110Z');P('M242 98 Q322 124 334 196 L277 188 L242 229 L211 206 L235 168 L218 128Z');P('M131 278 L188 238 L229 278 L275 295 L242 329 L179 333Z')}
   else if(v===3){P('M262 77 L327 146 L295 221 L227 249 L160 184 L184 109Z');L('M184 109 L262 77 L245 169 L160 184 M245 169 L295 221 M245 169 L227 249 M245 169 L327 146');P('M166 171 Q71 232 38 346 Q128 296 227 249Z');L('M185 192 Q122 257 67 322 M210 226 Q131 273 92 302')}
@@ -334,7 +334,7 @@ function storybookBackdrop(ctx,bg,g,variant){
   L('M31 537 Q170 516 300 537 Q430 516 569 537');for(let x of [64,154,446,536]){if(bg==='garden'||bg==='meadow')flower(x,550,13);else if(bg==='snow')S(x,552,13,6);else grass(x,556)}}
  else if(bg==='space'){for(let [x,y] of [[59,62],[535,62],[58,215],[542,215],[57,521],[543,521],[300,552]])S(x,y,18);C(107,107,14);C(495,100,17);E(65,155,22,7,-.3,false)}
  else if(bg==='sky'){cloud(70,94,.5);cloud(530,80,.5);cloud(72,261,.37);cloud(528,260,.37);cloud(300,544,.5)}
- else if(bg==='shop'||bg==='room'||bg==='town'){if(bg==='shop'){for(let x=34;x<=566;x+=38){P('M'+x+' 30 h30 v28 q-15 15 -30 0Z')}}else if(bg==='town'){R(36,82,70,115,4);R(494,82,70,115,4);for(let x of [51,78,510,537])for(let y of [96,135])R(x,y,16,22,3)}else{R(38,59,84,104,6);R(478,59,84,104,6);L('M80 60 V162 M38 111 H122 M520 60 V162 M478 111 H562')};L('M32 532 H568');for(let x of [74,190,300,410,526])L('M'+x+' 532 l'+(x<300?-19:19)+' 36')}
+ else if(bg==='shop'||bg==='room'||bg==='town'){if(bg==='shop'){for(let x=34;x<=(refinedArtMode?536:566);x+=38){P('M'+x+' 30 h30 v28 q-15 15 -30 0Z')}}else if(bg==='town'){R(36,82,70,115,4);R(494,82,70,115,4);for(let x of [51,78,510,537])for(let y of [96,135])R(x,y,16,22,3)}else{R(38,59,84,104,6);R(478,59,84,104,6);L('M80 60 V162 M38 111 H122 M520 60 V162 M478 111 H562')};L('M32 532 H568');for(let x of [74,190,300,410,526])L('M'+x+' 532 l'+(x<300?-19:19)+' 36')}
  ctx.lineWidth=5;
 }
 function diamondBackdrop(ctx,x,y,r){const {P}=sproutArtist(ctx);P('M'+x+' '+(y-r)+' l'+r+' '+r+' l'+(-r)+' '+r+' l'+(-r)+' '+(-r)+'Z')}

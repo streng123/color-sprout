@@ -23,8 +23,8 @@ function prepareBackupImport(payload,personal={records:[],remap:new Map(),invali
  for(const p of personal.records)known.set(p.id,p);
  const mapped=id=>personal.remap.has(id)?personal.remap.get(id):id;
  for(const a of payload.artworks){if(!validBackupItem(a)){invalid++;continue}const p=known.get(mapped(a.pageId||a.id)),old=artworks.get(a.id);if(!p){invalid++;continue}
-  if(old&&old.paint===a.paint&&(old.pageId||old.id)===p.id&&normalizePaper(old.paperColor)===normalizePaper(a.paperColor)&&cleanMeta(old.title,80)===cleanMeta(a.title,80)&&cleanMeta(old.album,50)===cleanMeta(a.album,50)){skipped++;continue}
-  let id=a.id;if(used.has(id))do{id=newId(p)}while(used.has(id));used.add(id);incoming.push({id,pageId:p.id,paint:a.paint,preview:a.preview,paperColor:normalizePaper(a.paperColor),title:cleanMeta(a.title,80),album:cleanMeta(a.album,50),updated:Number.isFinite(a.updated)?a.updated:Date.now()});
+  if(old&&old.paint===a.paint&&(old.pageId||old.id)===p.id&&(old.outlineRev||0)===(a.outlineRev||0)&&normalizePaper(old.paperColor)===normalizePaper(a.paperColor)&&cleanMeta(old.title,80)===cleanMeta(a.title,80)&&cleanMeta(old.album,50)===cleanMeta(a.album,50)){skipped++;continue}
+  let id=a.id;if(used.has(id))do{id=newId(p)}while(used.has(id));used.add(id);incoming.push({id,pageId:p.id,outlineRev:a.outlineRev===ART_OUTLINE_REV?ART_OUTLINE_REV:0,paint:a.paint,preview:a.preview,paperColor:normalizePaper(a.paperColor),title:cleanMeta(a.title,80),album:cleanMeta(a.album,50),updated:Number.isFinite(a.updated)?a.updated:Date.now()});
  }
  const favs=Array.isArray(payload.favorites)?payload.favorites.map(mapped).filter(id=>known.has(id)):[];
  return {incoming,records:personal.records,favs,skipped,invalid};

@@ -1,3 +1,13 @@
+// Outline revision: keep legacy renders available for previously colored artwork.
+const ART_OUTLINE_REV=1;
+let refinedArtMode=true;
+function closeFilledContours(d){
+ if(!refinedArtMode)return d;
+ // Canvas fills open subpaths implicitly. Stroke the same closing edge so
+ // a filled shape has a complete perimeter. Explicit line paths stay open.
+ return d.replace(/[Mm][^Mm]*/g,part=>/[Zz]\s*$/.test(part)?part:part+'Z');
+}
+function drawLegacyArt(canvas,id,hero=false){const prev=refinedArtMode;refinedArtMode=false;try{return drawArt(canvas,id,hero)}finally{refinedArtMode=prev}}
 const pages=[
 {id:'unicorn',name:'Magic Unicorn',cat:'Magic',bg:'#f0e8ff',level:'Easy'},
 {id:'dino',name:'Little Dinosaur',cat:'Animals',bg:'#e4f6e9',level:'Easy'},
@@ -44,7 +54,7 @@ const pages=[
 ];
 function drawArt(canvas,id,hero=false){
  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.scale(canvas.width/600,canvas.height/600);ctx.lineWidth=5.5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#29263b';
- const shape=(d,c='#fff')=>{let p=new Path2D(d);if(c!==null){ctx.fillStyle=hero&&c==='#fff'?'#fff':c;ctx.fill(p)}ctx.stroke(p)};
+ const shape=(d,c='#fff')=>{let p=new Path2D(c!==null?closeFilledContours(d):d);if(c!==null){ctx.fillStyle=hero&&c==='#fff'?'#fff':c;ctx.fill(p)}ctx.stroke(p)};
  const line=d=>shape(d,null);
  const ellipse=(x,y,rx,ry,c='#fff',r=0)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,r,0,Math.PI*2);if(c!==null){ctx.fillStyle=c;ctx.fill()}ctx.stroke()};
  const circle=(x,y,r,c='#fff')=>ellipse(x,y,r,r,c);

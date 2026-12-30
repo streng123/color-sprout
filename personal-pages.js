@@ -36,7 +36,7 @@ function photoOutline(source,style='normal',strength=50){
  const w=source.width,h=source.height,n=w*h,inData=source.data,gray=new Float32Array(n),tmp=new Float32Array(n),blur=new Float32Array(n);
  const detail=style==='detail',simple=style==='simple',lineArt=style==='drawing',passes=simple?4:detail?1:2;
  for(let i=0;i<n;i++){let k=i*4,a=inData[k+3]/255;gray[i]=(inData[k]*.299+inData[k+1]*.587+inData[k+2]*.114)*a+255*(1-a)}
- const ink=new Uint8Array(n);
+ let ink=new Uint8Array(n);
  if(lineArt){const threshold=100+strength*1.35;for(let i=0;i<n;i++)ink[i]=gray[i]<threshold?1:0}
  else{
   let src=gray;
@@ -53,6 +53,7 @@ function photoOutline(source,style='normal',strength=50){
   for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){let i=y*w+x,v=mag[i],off=offsets[dir[i]];if(v>=mag[i-off]&&v>=mag[i+off]&&v>=lo){thin[i]=v;if(v>=hi){ink[i]=1;queue[tail++]=i}}}
   for(let head=0;head<tail;head++){let i=queue[head];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let j=i+dy*w+dx;if(!ink[j]&&thin[j]>=lo){ink[j]=1;queue[tail++]=j}}}
  }
+ if(!lineArt)ink=sealContourGaps(ink,w,h,2);
  // Expand contours by ~1-2 pixels without altering the original image.
  const radius=lineArt?0:simple?2:1,data=new Uint8ClampedArray(n*4);data.fill(255);let count=0;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let i=y*w+x,on=false;for(let dy=-radius;dy<=radius&&!on;dy++)for(let dx=-radius;dx<=radius;dx++){let xx=x+dx,yy=y+dy;if(xx>=0&&xx<w&&yy>=0&&yy<h&&dx*dx+dy*dy<=radius*radius&&ink[yy*w+xx]){on=true;break}}if(on){let k=i*4;data[k]=41;data[k+1]=38;data[k+2]=59;count++}}

@@ -206,7 +206,7 @@ function wonderPatternMotif(ctx,key,x,y,r,angle=0){
  case 'heart':H(0,0,r);break;
  case 'star':S(0,0,r);C(0,0,r*.23);break;
  case 'jewel':P('M'+(-r)+' 0 L'+(-r*.5)+' '+(-r*.6)+' H'+(r*.5)+' L'+r+' 0 L0 '+r+'Z');L('M'+(-r)+' 0 H'+r+' M'+(-r*.5)+' '+(-r*.6)+' L0 '+r+' L'+(r*.5)+' '+(-r*.6));break;
- case 'moon':P('M0 '+(-r)+' A'+r+' '+r+' 0 1 0 '+(r*.68)+' '+(r*.73)+' Q'+(-r*.55)+' '+(r*.38)+' 0 '+(-r)+'Z');C(-r*.43,r*.25,r*.12);break;
+ case 'moon':if(refinedArtMode){P('M'+(r*.35)+' '+(-r*.88)+' A'+r+' '+r+' 0 1 0 '+(r*.35)+' '+(r*.88)+' A'+(r*.76)+' '+(r*.76)+' 0 0 1 '+(r*.35)+' '+(-r*.88)+'Z')}else{P('M0 '+(-r)+' A'+r+' '+r+' 0 1 0 '+(r*.68)+' '+(r*.73)+' Q'+(-r*.55)+' '+(r*.38)+' 0 '+(-r)+'Z');C(-r*.43,r*.25,r*.12)}break;
  case 'sun':ctx.scale(r/55,r/55);sun(0,0,29);break;
  case 'cloud':cloud(0,0,r/75);break;
  case 'pumpkin':E(0,0,r,r*.73);E(0,0,r*.64,r*.73);E(0,0,r*.29,r*.73);R(-r*.14,-r*.98,r*.28,r*.28,3);break;
@@ -222,21 +222,21 @@ function wonderPattern(ctx,m){
  const stamp=(x,y,r,a=0)=>wonderPatternMotif(ctx,motif,x,y,r,a);
  R(25,25,550,550,28);R(39,39,522,522,21);
  if(layout===0){
-  C(300,300,230);C(300,300,105);stamp(300,300,78);
-  for(let i=0;i<8;i++){let a=i*Math.PI/4;let x=300+166*Math.cos(a),y=300+166*Math.sin(a);E(x,y,59,44,a);stamp(x,y,38,a+Math.PI/2)}
+  C(300,300,230);C(300,300,105);stamp(300,300,refinedArtMode?67:78);
+  for(let i=0;i<8;i++){let a=i*Math.PI/4;let x=300+166*Math.cos(a),y=300+166*Math.sin(a);E(x,y,refinedArtMode?51:59,refinedArtMode?38:44,a);stamp(x,y,refinedArtMode?27:38,a+Math.PI/2)}
   for(let [x,y] of [[77,77],[523,77],[77,523],[523,523]])S(x,y,17);
  }else if(layout===1){
-  for(let y=0;y<3;y++)for(let x=0;x<3;x++){let a=48+x*168,b=48+y*168;R(a,b,168,168,5);D(a+84,b+84,68,68);stamp(a+84,b+84,52,(x+y)%2?Math.PI/8:0)}
+  for(let y=0;y<3;y++)for(let x=0;x<3;x++){let a=48+x*168,b=48+y*168;R(a,b,168,168,5);D(a+84,b+84,68,68);stamp(a+84,b+84,refinedArtMode?35:52,(x+y)%2?Math.PI/8:0)}
  }else if(layout===2){
-  D(300,300,241,241);D(300,300,215,215);stamp(300,300,85);
-  for(let [x,y] of [[300,157],[443,300],[300,443],[157,300]])stamp(x,y,43);
-  for(let [x,y] of [[103,103],[497,103],[103,497],[497,497]]){C(x,y,49);stamp(x,y,41)}
+  D(300,300,241,241);D(300,300,215,215);stamp(300,300,refinedArtMode?70:85);
+  for(let [x,y] of [[300,157],[443,300],[300,443],[157,300]])stamp(x,y,refinedArtMode?32:43);
+  for(let [x,y] of [[103,103],[497,103],[103,497],[497,497]]){C(x,y,49);stamp(x,y,refinedArtMode?32:41)}
  }else if(layout===3){
   C(300,300,234);C(300,300,126);
-  for(let i=0;i<10;i++){let a=i*Math.PI/5;stamp(300+180*Math.cos(a),300+180*Math.sin(a),47,a+Math.PI/2)}
-  C(300,300,108);stamp(300,300,87);
+  for(let i=0;i<10;i++){let a=i*Math.PI/5;stamp(300+180*Math.cos(a),300+180*Math.sin(a),refinedArtMode?35:47,a+Math.PI/2)}
+  C(300,300,108);stamp(300,300,refinedArtMode?70:87);
  }else{
-  for(let y=0;y<4;y++)for(let x=0;x<4;x++){let px=105+x*130,py=105+y*130;R(px-65,py-65,130,130,7);if((x+y)%2===0){C(px,py,53);stamp(px,py,40)}else{D(px,py,59,59);stamp(px,py,38,Math.PI/5)}}
+  for(let y=0;y<4;y++)for(let x=0;x<4;x++){let px=105+x*130,py=105+y*130;R(px-65,py-65,130,130,7);if((x+y)%2===0){C(px,py,53);stamp(px,py,refinedArtMode?33:40)}else{D(px,py,59,59);stamp(px,py,refinedArtMode?27:38,Math.PI/5)}}
  }
 }
 const wonderBaseDraw=drawArt;
@@ -251,7 +251,7 @@ drawArt=function(canvas,id,hero=false){
   if(cat==='Space'){for(let [x,y] of [[60,62],[530,62],[61,266],[541,250],[300,534]])S(x,y,18);C(60,505,18);C(540,505,18)}
   else if(cat==='Magic'||cat==='Treats'||cat==='Things'){for(let [x,y] of [[65,75],[535,75],[60,267],[540,260],[300,540]]){if(cat==='Magic')H(x,y,15);else S(x,y,15)}}
   else {cloud(76,74,.47);sun(531,70,23);L('M28 545 Q145 526 265 545 Q408 526 572 545');grass(59,543);grass(540,543);flower(300,528,15)}
-  const flip=variant%2===0;wonderSubject(ctx,subjects[0],300,156,.57,flip);wonderSubject(ctx,subjects[1],154,387,.72,false);wonderSubject(ctx,subjects[2],446,387,.72,true);
+  const flip=variant%2===0;wonderSubject(ctx,subjects[0],300,156,.57,flip);wonderSubject(ctx,subjects[1],154,387,refinedArtMode?.65:.72,false);wonderSubject(ctx,subjects[2],446,387,refinedArtMode?.65:.72,true);
  }else{
   if(m.cat==='Magic'||m.cat==='Treats'||m.cat==='Space'){S(75,75,23);S(525,75,23);S(73,523,18);S(527,523,18)}
   else {cloud(77,75,.45);sun(523,75,23);L('M35 552 Q300 533 565 552');grass(72,550);grass(528,550)}

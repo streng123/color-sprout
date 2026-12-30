@@ -15,3 +15,7 @@ Open the published site in Safari, tap Share, then Add to Home Screen. After the
 In the previous app, open My art → Artwork backup → Export all artwork and save the JSON file to Files. At the new hostname, use My art → Artwork backup → Import a backup. Existing drawings remain intact; duplicates are skipped. No artwork is uploaded to GitHub.
 
 When shipping a release, bump the service worker cache version so the client retrieves the new app files.
+
+## Outline quality
+
+New coloring copies use refined closed contours and more generous spacing. Existing saved work keeps its original outline revision. A small-gap containment mask improves fill and Stay in lines, including on imported photographs; long or deliberate open lines are not automatically closed.
