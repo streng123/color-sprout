@@ -1,6 +1,6 @@
 # Color Sprout
 
-A local-first coloring book for kids with 2,000 canvases. No login, tracking, or backend is required. Draw with Apple Pencil or touch; artwork is stored on your device.
+A local-first coloring book for kids with 2,016 canvases. No login, tracking, or backend is required. Draw with Apple Pencil or touch; artwork is stored on your device.
 
 ## Hosting
 
@@ -19,3 +19,7 @@ When shipping a release, bump the service worker cache version so the client ret
 ## Outline quality
 
 New coloring copies use refined closed contours and more generous spacing. Existing saved work keeps its original outline revision. A small-gap containment mask improves fill and Stay in lines, including on imported photographs; long or deliberate open lines are not automatically closed.
+
+## Original illustrations
+
+The New art filter contains 16 independently composed, image-generated coloring illustrations. They are bundled locally and available offline; the original 2,000 vector pages and saved artwork are retained.

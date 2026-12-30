@@ -26,13 +26,16 @@ jobs:
           node --check mega-art.js
           node --check wonder-art.js
           node --check storybook-art.js
+          node --check illustrated-art.js
           node --check line-quality.js
           node --check personal-pages.js
           node --check backup.js
           node --check sw.js
           node tests/line-quality.test.cjs
+          node tests/illustrated-art.test.cjs
           mkdir -p _site
-          cp index.html style.css art.js more-art.js mega-art.js wonder-art.js storybook-art.js line-quality.js personal-pages.js app.js backup.js sw.js manifest.webmanifest icon.png _site/
+          cp index.html style.css art.js more-art.js mega-art.js wonder-art.js storybook-art.js illustrated-art.js line-quality.js personal-pages.js app.js backup.js sw.js manifest.webmanifest icon.png _site/
+          cp -r illustrated _site/illustrated
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
