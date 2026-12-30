@@ -4,8 +4,8 @@ const c=vm.createContext({pages:[{id:'old-page'}],drawArt(){}});
 vm.runInContext(fs.readFileSync('illustrated-art.js','utf8'),c);
 const pages=c.pages.slice(1),cache=fs.readFileSync('sw.js','utf8');
 assert.equal(c.pages[0].id,'old-page');
-assert.equal(pages.length,336);
-assert.equal(new Set(pages.map(p=>p.id)).size,336);
+assert.equal(pages.length,376);
+assert.equal(new Set(pages.map(p=>p.id)).size,376);
 const hashes=new Set();
 for(const p of pages){
  assert.ok(p.illustrated&&p.name&&p.cat&&p.level);
@@ -15,5 +15,5 @@ for(const p of pages){
  assert.ok(b.length>10000);assert.ok(cache.includes('"./'+p.asset+'"'));
  hashes.add(crypto.createHash('sha256').update(b).digest('hex'));
 }
-assert.equal(hashes.size,336);
-console.log('All 336 unique illustrations validated and included in the offline cache.');
+assert.equal(hashes.size,376);
+console.log('All 376 unique illustrations validated and included in the offline cache.');
