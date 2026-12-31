@@ -24,4 +24,4 @@ New coloring copies use refined closed contours and more generous spacing. Exist
 
 ## Original illustrations
 
-The New art filter contains 1,000 independently composed, image-generated coloring illustrations. They are bundled locally and available offline; the original 2,000 vector pages and saved artwork are retained.
+The default Current art collection contains 1,000 independently composed, image-generated coloring illustrations. The themed categories, Start coloring, and Surprise me use these illustrations. All 2,000 original canvases are retained under Classic art, with a separate Free draw shortcut. Favorites, Recent, My art, and any existing personal pictures remain accessible across collections. All art is bundled locally and available offline.
