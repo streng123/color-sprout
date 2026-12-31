@@ -20,7 +20,7 @@ Existing personal pictures and their artwork remain available, including through
 
 ## Outline quality
 
-New coloring copies use refined closed contours and more generous spacing. Existing saved work keeps its original outline revision. A small-gap containment mask improves fill and Stay in lines, including on previously imported personal pictures; long or deliberate open lines are not automatically closed.
+New coloring copies use refined closed contours and more generous spacing. Existing saved work keeps its original outline revision. Fill and Stay in lines share a precomputed region map. Small-gap containment repairs narrow breaks without changing the outline artwork; every light pixel has a paint owner, tiny enclosed regions remain selectable, near-edge taps are assisted, and color extends beneath the antialiased ink to avoid white rims. Long or deliberate open lines are not automatically closed. Solid printed ink stays fixed. The deployment tests audit every illustrated PNG for selectable coloring regions and unreachable light pixels.
 
 ## Original illustrations
 
