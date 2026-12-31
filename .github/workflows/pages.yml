@@ -22,6 +22,7 @@ jobs:
         run: |
           node --check app.js
           node --check catalog.js
+          node --check text-entry.js
           node --check art.js
           node --check more-art.js
           node --check mega-art.js
@@ -35,9 +36,10 @@ jobs:
           node tests/line-quality.test.cjs
           node tests/illustrated-art.test.cjs
           node tests/catalog.test.cjs
+          node tests/text-entry.test.cjs
           node tests/illustrated-fill.test.cjs
           mkdir -p _site
-          cp index.html style.css art.js more-art.js mega-art.js wonder-art.js storybook-art.js illustrated-art.js line-quality.js personal-pages.js catalog.js app.js backup.js sw.js manifest.webmanifest icon.png _site/
+          cp index.html style.css art.js more-art.js mega-art.js wonder-art.js storybook-art.js illustrated-art.js line-quality.js personal-pages.js catalog.js text-entry.js app.js backup.js sw.js manifest.webmanifest icon.png _site/
           cp -r illustrated _site/illustrated
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

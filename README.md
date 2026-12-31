@@ -25,3 +25,7 @@ New coloring copies use refined closed contours and more generous spacing. Exist
 ## Original illustrations
 
 The default Current art collection contains 1,000 independently composed, image-generated coloring illustrations. The themed categories, Start coloring, and Surprise me use these illustrations. All 2,000 original canvases are retained under Classic art, with a separate Free draw shortcut. Favorites, Recent, My art, and any existing personal pictures remain accessible across collections. All art is bundled locally and available offline.
+
+## Apple Pencil text entry
+
+On iPad, text fields are read-only until deliberately activated by a finger, mouse, or keyboard. Pencil taps do not activate text fields; the coloring canvas and Pencil tools are unchanged. To disable iPadOS Scribble completely, go to Settings → Apple Pencil → Scribble and turn it off.

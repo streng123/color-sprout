@@ -45,6 +45,6 @@ const suggestions=suggestedBookPages(mixed,p=>p.id===recent.id);
 assert.equal(suggestions.length,999);assert.ok(suggestions.every(p=>p.illustrated&&p.id!==recent.id));
 assert.equal(suggestedBookPages(mixed,()=>true).length,1000);
 assert.equal(JSON.stringify(pages),snapshot,'Page identities and metadata must not change');
-assert.ok(fs.readFileSync('index.html','utf8').includes('<script src="catalog.js"></script><script src="app.js">'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('<script src="catalog.js"></script><script src="text-entry.js"></script><script src="app.js">'));
 assert.ok(fs.readFileSync('sw.js','utf8').includes("'./catalog.js'"));
 console.log('Current art, Classic art, regular categories, favorites, recent, free draw, suggestions, search, and personal pages validated.');
